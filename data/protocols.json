@@ -1,0 +1,34 @@
+{
+  "protocols": [
+    {
+      "name": "Uniswap V2 Router",
+      "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+      "safe": true,
+      "proxy": false
+    },
+    {
+      "name": "Uniswap Permit2",
+      "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "safe": true,
+      "proxy": false
+    },
+    {
+      "name": "Aave V3 Lending Pool (Ethereum)",
+      "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+      "safe": true,
+      "proxy": true,
+      "known_implementations": [
+        "0x3ab3893e36dc4dcce71ef136bba78950d87a552e"
+      ]
+    },
+    {
+      "name": "Compound V3 USDC Comet",
+      "address": "0xc3d688B66703497DAA19211EEdff47f25384cdc3",
+      "safe": true,
+      "proxy": true,
+      "known_implementations": [
+        "0x285617313887d43256F852cAE0Ee4de4b68D45B0"
+      ]
+    }
+  ]
+}

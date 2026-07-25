@@ -1,0 +1,177 @@
+{
+  "name": "blockchain-monitor",
+  "version": "1.0.0",
+  "description": "Real-time blockchain event monitoring for token approvals. Provides tools for watching approval events, querying gas prices, and simulating revoke transactions across EVM-compatible chains.",
+  "protocol": "mcp",
+  "transport": {
+    "type": "stdio",
+    "command": "node",
+    "args": ["server.js"]
+  },
+  "tools": [
+    {
+      "name": "watch_approvals",
+      "description": "Watch for new Approval and ApprovalForAll events on a specified wallet address. Supports ERC-20, ERC-721, ERC-1155, and Permit2 approval events. Returns real-time notifications when new approvals are detected.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "description": "The wallet address to monitor for approval events (checksummed)"
+          },
+          "chain_id": {
+            "type": "number",
+            "description": "The chain ID to monitor (1=Ethereum, 8453=Base, 42161=Arbitrum, etc.)"
+          },
+          "callback_url": {
+            "type": "string",
+            "description": "Webhook URL to receive real-time approval event notifications"
+          },
+          "event_types": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Event types to watch: ['erc20_approval', 'approval_for_all', 'permit2', 'session_key']",
+            "default": ["erc20_approval", "approval_for_all", "permit2"]
+          },
+          "min_value_usd": {
+            "type": "number",
+            "description": "Minimum USD value threshold to trigger notification (0 = all)",
+            "default": 0
+          }
+        },
+        "required": ["wallet_address", "chain_id", "callback_url"]
+      }
+    },
+    {
+      "name": "get_gas_price",
+      "description": "Get current gas price with trend analysis and optimal execution window recommendations. Supports EIP-1559 fee estimation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "chain_id": {
+            "type": "number",
+            "description": "The chain ID to query gas price for"
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "Transaction priority level affecting fee recommendation",
+            "default": "medium"
+          },
+          "include_history": {
+            "type": "boolean",
+            "description": "Include 7-day gas price history for trend analysis",
+            "default": false
+          }
+        },
+        "required": ["chain_id"]
+      }
+    },
+    {
+      "name": "simulate_revoke",
+      "description": "Simulate a revoke transaction without broadcasting. Returns gas estimate, expected state changes, and potential revert reasons.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Token contract address to revoke approval for"
+          },
+          "spender": {
+            "type": "string",
+            "description": "Spender address to revoke approval from"
+          },
+          "chain_id": {
+            "type": "number",
+            "description": "Chain ID for the simulation"
+          },
+          "token_standard": {
+            "type": "string",
+            "enum": ["erc20", "erc721", "erc1155", "permit2"],
+            "description": "Token standard to determine correct revoke method",
+            "default": "erc20"
+          },
+          "from_address": {
+            "type": "string",
+            "description": "Wallet address initiating the revoke (for accurate gas estimation)"
+          }
+        },
+        "required": ["token", "spender", "chain_id"]
+      }
+    },
+    {
+      "name": "get_approval_state",
+      "description": "Query current approval state for a specific token-spender pair. Returns raw allowance, formatted amount, and last modification block.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "description": "The wallet that granted the approval"
+          },
+          "token": {
+            "type": "string",
+            "description": "Token contract address"
+          },
+          "spender": {
+            "type": "string",
+            "description": "Spender contract address"
+          },
+          "chain_id": {
+            "type": "number",
+            "description": "Chain ID to query"
+          },
+          "token_standard": {
+            "type": "string",
+            "enum": ["erc20", "erc721", "erc1155", "permit2"],
+            "default": "erc20"
+          }
+        },
+        "required": ["wallet_address", "token", "spender", "chain_id"]
+      }
+    },
+    {
+      "name": "batch_check_approvals",
+      "description": "Check approval states for multiple token-spender pairs in a single batched RPC call. More efficient than individual queries.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "description": "The wallet to check approvals for"
+          },
+          "chain_id": {
+            "type": "number",
+            "description": "Chain ID to query"
+          },
+          "pairs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "token": { "type": "string" },
+                "spender": { "type": "string" },
+                "standard": { "type": "string" }
+              },
+              "required": ["token", "spender"]
+            },
+            "description": "Array of token-spender pairs to check"
+          }
+        },
+        "required": ["wallet_address", "chain_id", "pairs"]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "supported_chains",
+      "description": "List of supported chain IDs with RPC endpoints and explorer URLs",
+      "uri": "data://supported-chains"
+    },
+    {
+      "name": "known_spenders",
+      "description": "Database of known spender contracts with labels and risk classifications",
+      "uri": "data://known-spenders"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "analysis_metadata": {
+    "wallet": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "ens": "vitalik.eth",
+    "chain": "ethereum_mainnet",
+    "chain_id": 1,
+    "timestamp": "2026-07-25T00:00:00Z",
+    "analyzer": "TokenGuard Pro — Economic Analyzer",
+    "model": "opencode/big-pickle",
+    "data_sources": {
+      "pricing": "CoinGecko Free API + Blockscout exchange_rate",
+      "balance": "Blockscout API v2",
+      "eth_price_usd": 1864.27
+    }
+  },
+
+  "eth_balance": {
+    "amount": 6.6318,
+    "value_usd": 12363.47,
+    "percentage_of_portfolio": 1.85
+  },
+
+  "eip7702_delegation": {
+    "active": true,
+    "delegate": "0x5A7FC11397E9a8AD41BF10bf13F22B0a63f96f6d",
+    "implementation_name": "AmbireAccount7702",
+    "is_contract": true,
+    "reputation": "ok",
+    "note": "Wallet delegates execution to Ambire Account 7702 smart account. This enables account abstraction features but the delegate is a known, reputable implementation."
+  },
+
+  "top_holdings": [
+    {
+      "rank": 1,
+      "token": "WHITE",
+      "name": "WhiteRock",
+      "balance": 10000000000.0,
+      "value_usd": 410800.0,
+      "price_usd": 0.00004108,
+      "percentage": 61.59
+    },
+    {
+      "rank": 2,
+      "token": "MOODENG",
+      "name": "MOO DENG",
+      "balance": 30002309167.97,
+      "value_usd": 140410.81,
+      "price_usd": 0.00000468,
+      "percentage": 21.05
+    },
+    {
+      "rank": 3,
+      "token": "KNCL",
+      "name": "Kyber Network Crystal Legacy",
+      "balance": 700008.53,
+      "value_usd": 77026.84,
+      "price_usd": 0.110037,
+      "percentage": 11.55
+    },
+    {
+      "rank": 4,
+      "token": "ETH",
+      "name": "Ethereum (Native)",
+      "balance": 6.6318,
+      "value_usd": 12363.47,
+      "price_usd": 1864.27,
+      "percentage": 1.85
+    },
+    {
+      "rank": 5,
+      "token": "OMG",
+      "name": "OMG Network",
+      "balance": 123647.03,
+      "value_usd": 6079.67,
+      "price_usd": 0.04917,
+      "percentage": 0.91
+    },
+    {
+      "rank": 6,
+      "token": "ENS",
+      "name": "Ethereum Name Service",
+      "balance": 1144.04,
+      "value_usd": 5411.29,
+      "price_usd": 4.73,
+      "percentage": 0.81
+    },
+    {
+      "rank": 7,
+      "token": "MEH",
+      "name": "Meh",
+      "balance": 167146371.0,
+      "value_usd": 3673.88,
+      "price_usd": 0.000022,
+      "percentage": 0.55
+    },
+    {
+      "rank": 8,
+      "token": "WETH",
+      "name": "Wrapped Ether",
+      "balance": 1.4619,
+      "value_usd": 2732.74,
+      "price_usd": 1869.31,
+      "percentage": 0.41
+    },
+    {
+      "rank": 9,
+      "token": "CATE",
+      "name": "CateCoin",
+      "balance": 32500665303.83,
+      "value_usd": 2602.36,
+      "price_usd": 0.00000008,
+      "percentage": 0.39
+    },
+    {
+      "rank": 10,
+      "token": "TORN",
+      "name": "Tornado Cash",
+      "balance": 242.92,
+      "value_usd": 1367.62,
+      "price_usd": 5.63,
+      "percentage": 0.21
+    }
+  ],
+
+  "total_portfolio_value_usd": 666975.49,
+
+  "token_holdings_summary": {
+    "total_token_count": 7884,
+    "tokens_with_value_above_1usd": 109,
+    "tokens_with_value_above_0_01usd": 258,
+    "total_erc20_value_usd": 654612.02,
+    "stablecoin_holdings": [
+      { "token": "USDT", "balance": 290.27, "value_usd": 290.00 },
+      { "token": "USDC", "balance": 37.19, "value_usd": 37.19 },
+      { "token": "sUSDS", "balance": 43.09, "value_usd": 47.40 },
+      { "token": "FDUSD", "balance": 20.64, "value_usd": 20.58 },
+      { "token": "USDe", "balance": 14.74, "value_usd": 14.72 }
+    ],
+    "total_stablecoin_value_usd": 409.89
+  },
+
+  "approval_surface_value_usd": 0.0,
+  "exposure_percentage": 0.0,
+  "approval_analysis": {
+    "erc20_approvals_active": 0,
+    "nft_approvals_active": 0,
+    "permit2_allowances": 0,
+    "max_erc20_allowance_value_usd": 0.0,
+    "max_nft_allowance_value_usd": 0.0,
+    "assessment": "CLEAN — Zero approval surface. No tokens or NFTs are authorized for third-party spending. This is the ideal security posture.",
+    "value_at_risk_from_approvals_usd": 0.0,
+    "potential_loss_usd": 0.0
+  },
+
+  "defi_positions": {
+    "lp_positions": [],
+    "lending_borrowing": [],
+    "staking_positions": [],
+    "farming_positions": [],
+    "total_defi_value_usd": 0.0,
+    "assessment": "No active DeFi positions detected. The wallet holds tokens in an idle state with no exposure to DeFi smart contract risk, impermanent loss, or liquidation risk.",
+    "note": "sUSDS ($47.40) is a staking derivative from Sky (formerly MakerDAO) but represents a passive receipt token, not an active staking position with slashing risk."
+  },
+
+  "risk_metrics": {
+    "concentration_risk": {
+      "score": 9,
+      "severity": "CRITICAL",
+      "top_1_holding_pct": 61.59,
+      "top_1_token": "WHITE (WhiteRock)",
+      "top_5_holdings_pct": 98.86,
+      "top_10_holdings_pct": 99.74,
+      "eth_holding_pct": 1.85,
+      "analysis": "Extreme concentration risk. 61.6% of portfolio is in a single micro-cap token (WHITE). Top 3 holdings account for 94.2% of total value. ETH represents only 1.85% of portfolio — unusually low for a primary Ethereum wallet. A single token rug-pull or exploit could wipe out over 60% of portfolio value.",
+      "primary_risk_tokens": ["WHITE", "MOODENG", "KNCL"]
+    },
+    "liquidity_risk": {
+      "score": 8,
+      "severity": "HIGH",
+      "high_liquidity_tokens_gt1k_usd": 9,
+      "medium_liquidity_tokens_100_1k_usd": 9,
+      "low_liquidity_tokens_1_100_usd": 91,
+      "dust_tokens_lt1_usd": 7774,
+      "majority_by_value_liquidation_days": "IMMEDIATE for ETH; 1-7 days for top alt holdings in thin markets",
+      "analysis": "While the top 3 holdings collectively exceed $628k in paper value, actual liquidation at reported prices would incur significant slippage. WHITE has only $7.9k daily volume — selling $410k would take 50+ days without catastrophic price impact. KNCL has near-zero daily volume ($1.4k). MOODENG has better depth ($113k daily) but still insufficient for the $140k position.",
+      "execution_risk": "Severe — paper value significantly exceeds realizable value"
+    },
+    "smart_contract_risk": {
+      "score": 3,
+      "severity": "LOW",
+      "active_delegations": 1,
+      "delegation_target": "AmbireAccount7702 (verified, reputable)",
+      "defi_smart_contract_exposure_usd": 0.0,
+      "analysis": "Minimal smart contract risk. No DeFi protocol interactions. The single EIP-7702 delegation to Ambire is to a verified, well-audited account abstraction implementation. Zero approval surface means no contract can move funds without explicit signed transactions.",
+      "eip7702_note": "The delegation to AmbireAccount7702 enables smart account features. While this is a trusted implementation, EIP-7702 delegation vectors should be monitored — a compromised delegate could theoretically execute arbitrary transactions."
+    },
+    "meme_token_risk": {
+      "score": 9,
+      "severity": "CRITICAL",
+      "meme_tokens_in_portfolio": ["MOODENG", "MEH", "CATE", "WOJAK", "FOXE", "BIRDDOG", "SHIBEUS", "LFDOG", "GAGA", "PEEZY"],
+      "total_meme_value_usd": 151280.82,
+      "meme_percentage_of_portfolio": 22.67,
+      "analysis": "Over 22% of portfolio is in meme/talken tokens with extreme volatility, no intrinsic value, and high rug-pull risk. Combined with the dominant WHITE position (likely also speculative), approximately 84% of portfolio value is in speculative, high-risk assets."
+    },
+    "regulatory_risk": {
+      "score": 4,
+      "severity": "MODERATE",
+      "tornado_cash_holding": {
+        "token": "TORN",
+        "balance": 242.92,
+        "value_usd": 1367.62,
+        "note": "Tornado Cash is OFAC-sanctioned. Holding TORN tokens may create compliance/legal exposure depending on jurisdiction."
+      },
+      "analysis": "Moderate regulatory risk due to TORN (Tornado Cash) holdings. The OFAC sanctions on Tornado Cash create potential legal exposure for US persons. Other holdings appear to have no specific regulatory flags."
+    },
+    "portfolio_health_score": {
+      "score": 2,
+      "grade": "D",
+      "factors": [
+        { "factor": "Approval Surface", "score": 10, "weight": 0.25, "note": "Perfect — zero approvals" },
+        { "factor": "Concentration Risk", "score": 1, "weight": 0.25, "note": "Extreme — single token dominance" },
+        { "factor": "Liquidity Risk", "score": 2, "weight": 0.20, "note": "Severe execution risk" },
+        { "factor": "Smart Contract Risk", "score": 7, "weight": 0.15, "note": "Minimal — no DeFi exposure" },
+        { "factor": "Speculative Exposure", "score": 1, "weight": 0.15, "note": "84% in speculative assets" }
+      ],
+      "weighted_score": 4.25,
+      "analysis": "Despite having a perfect approval surface (zero), the portfolio earns a D grade due to extreme concentration in speculative tokens, severe liquidity constraints, and high meme-token exposure. The approval-side security is exemplary, but portfolio composition presents massive financial risk independent of authorization vectors."
+    }
+  },
+
+  "w_value_calculation": {
+    "description": "The W_value component of the composite risk score measures financial exposure from the approval surface",
+    "formula": "W_value = (approval_surface_value_usd / total_portfolio_value_usd) * 100",
+    "approval_surface_value_usd": 0.0,
+    "total_portfolio_value_usd": 666975.49,
+    "w_value_score": 0.0,
+    "max_w_value": 10,
+    "assessment": "W_value = 0 — The approval surface exposes zero dollar value regardless of portfolio size. This is the optimal result for this risk component.",
+    "note": "While the approval surface risk is zero, the W_value does NOT capture concentration risk, liquidity risk, or speculative risk — those are scored separately in the risk_metrics section."
+  },
+
+  "remediation_recommendations": [
+    {
+      "priority": "CRITICAL",
+      "action": "Diversify portfolio away from WHITE concentration",
+      "detail": "61.6% in a single micro-cap token is an existential risk. Consider gradual rebalancing into ETH or established blue-chip tokens.",
+      "estimated_impact": "Reduces concentration risk score from 9 to ~4"
+    },
+    {
+      "priority": "HIGH",
+      "action": "Increase ETH allocation",
+      "detail": "Native ETH represents only 1.85% of portfolio. For a primary Ethereum wallet, 30-60% ETH allocation provides better risk-adjusted returns.",
+      "estimated_impact": "Improves portfolio health grade from D to C+"
+    },
+    {
+      "priority": "HIGH",
+      "action": "Evaluate liquidity of KNCL position",
+      "detail": "$77k in KNCL with $1.4k daily volume — this position is effectively illiquid. Assess whether the value is realizable.",
+      "estimated_impact": "Reduces effective liquidity risk"
+    },
+    {
+      "priority": "MODERATE",
+      "action": "Monitor EIP-7702 delegation",
+      "detail": "While AmbireAccount7702 is reputable, periodically verify the delegate address has not changed and review transaction history for anomalous patterns.",
+      "estimated_impact": "Maintains smart contract risk at low level"
+    },
+    {
+      "priority": "MODERATE",
+      "action": "Evaluate TORN position for regulatory compliance",
+      "detail": "242.92 TORN ($1,367.62) creates potential OFAC compliance exposure. Consult legal counsel in relevant jurisdiction.",
+      "estimated_impact": "Reduces regulatory risk score"
+    },
+    {
+      "priority": "LOW",
+      "action": "Clean up dust token holdings",
+      "detail": "7,774 tokens with <$0.01 value are noise. While not a security risk, they add clutter to wallet monitoring and increase attack surface for approval-based attacks in the future.",
+      "estimated_impact": "Marginal improvement in monitoring clarity"
+    }
+  ]
+}
